@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="QR_Generator.Controls.ColorPickerButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QR_Generator.Controls"
+             mc:Ignorable="d"
+             d:Width="40" d:Height="40">
+
+    <Grid>
+        <Border x:Name="Btn"
+                BorderBrush="Black"
+                BorderThickness="1"
+                Background="White"
+                CornerRadius="40"
+                Cursor="Hand"/>
+
+        <Popup x:Name="Flyout"
+               Placement="Bottom"
+               StaysOpen="False"
+               AllowsTransparency="True"
+               PopupAnimation="Fade">
+
+            <Border Background="White"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    Padding="10"
+                    CornerRadius="4">
+
+                <StackPanel>
+                    <local:ColorPicker x:Name="Picker"/>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Content="OK"
+                                Margin="0,0,2,0"
+                                Grid.Column="0"
+                                Click="Ok_Click"/>
+
+                        <Button Content="Cancel"
+                                Margin="2,0,0,0"
+                                Grid.Column="1"
+                                Click="Cancel_Click"/>
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>
